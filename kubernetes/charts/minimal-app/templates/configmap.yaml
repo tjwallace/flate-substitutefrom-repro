@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-rendered
+  namespace: {{ .Release.Namespace }}
+  annotations:
+{{- range $key, $value := .Values.podAnnotations }}
+    {{ $key }}: {{ $value | quote }}
+{{- end }}
+data:
+  rendered: "true"
