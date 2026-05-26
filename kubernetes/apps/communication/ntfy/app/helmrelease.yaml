@@ -14,4 +14,5 @@ spec:
         namespace: flux-system
   values:
     podAnnotations:
+      ci.flux.home.arpa/flate-hr-test: "true"
       reloader.stakater.com/auto: "true"
